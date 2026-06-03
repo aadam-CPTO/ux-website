@@ -9,6 +9,7 @@ export default function Admin() {
   const [projectName, setProjectName] = useState(''); const [createdBy, setCreatedBy] = useState('')
   const [emails, setEmails] = useState(''); const [links, setLinks] = useState<{ email: string; url: string }[]>([])
   const [sessions, setSessions] = useState<SessionRow[]>([]); const [busy, setBusy] = useState('')
+  const [error, setError] = useState('')
 
   async function load() {
     const d = await fetch('/api/sessions').then(r => r.json())
@@ -17,17 +18,23 @@ export default function Admin() {
   useEffect(() => { load() }, [])
 
   async function create() {
-    setBusy('create')
+    setBusy('create'); setError('')
     const emailList = emails.split('\n').map(e => e.trim()).filter(Boolean)
-    const d = await fetch('/api/sessions', {
+    const res = await fetch('/api/sessions', {
       method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ projectName, createdBy, emails: emailList, minRespondents: 2 }),
-    }).then(r => r.json())
+    })
+    const d = await res.json().catch(() => ({}))
+    if (!res.ok) { setError(d?.error || 'Failed to create session'); setBusy(''); return }
     setLinks(d.links ?? []); setBusy(''); load()
   }
   async function runDiff(id: string) {
-    setBusy(id)
-    await fetch('/api/diff', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sessionId: id }) })
+    setBusy(id); setError('')
+    const res = await fetch('/api/diff', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sessionId: id }) })
+    if (!res.ok) {
+      const d = await res.json().catch(() => ({}))
+      setError(d?.error || 'Failed to run diff')
+    }
     setBusy(''); load()
   }
 
@@ -41,6 +48,7 @@ export default function Admin() {
         </div>
         <div className={s.field}><label className={s.label}>Stakeholder emails (one per line)</label><textarea rows={3} value={emails} onChange={e => setEmails(e.target.value)} /></div>
         <button className="btn btn-primary" disabled={!projectName || !createdBy || !emails || busy === 'create'} onClick={create}>{busy === 'create' ? 'Creating…' : 'Create session'}</button>
+        {error && <div className="hint" role="alert" style={{ color: 'var(--tension, #c0392b)', marginTop: '.5rem' }}>{error}</div>}
         {links.length > 0 && <div className={s.links}>{links.map(l => (
           <div key={l.email} className={s.linkRow}><span className="hint" style={{ minWidth: 140 }}>{l.email}</span><input readOnly value={l.url} onFocus={e => e.currentTarget.select()} /></div>
         ))}</div>}

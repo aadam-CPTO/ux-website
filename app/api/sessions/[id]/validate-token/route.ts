@@ -22,8 +22,19 @@ export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }
       .select('id, project_name, created_by, status, min_respondents_for_diff, created_at, updated_at')
       .eq('id', sessionId)
       .single()
+    if (!session) return NextResponse.json({ valid: false, session: null })
 
-    return NextResponse.json({ valid: true, session })
+    const normalized = {
+      id: session.id,
+      projectName: session.project_name,
+      createdBy: session.created_by,
+      status: session.status,
+      minRespondentsForDiff: session.min_respondents_for_diff,
+      createdAt: session.created_at,
+      updatedAt: session.updated_at,
+    }
+
+    return NextResponse.json({ valid: true, session: normalized })
   } catch (err) {
     console.error('[/api/validate-token]', err)
     return NextResponse.json({ valid: false, session: null })
