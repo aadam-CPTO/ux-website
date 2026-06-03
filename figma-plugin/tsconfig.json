@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "target": "es2017",
+    "lib": ["es2017"],
+    "strict": true,
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "types": ["@figma/plugin-typings"]
+  },
+  "include": ["lib", "types.ts", "code.ts"]
+}

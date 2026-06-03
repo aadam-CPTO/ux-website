@@ -1,0 +1,10 @@
+.wrap { max-width: 640px; margin: 0 auto; padding: 3rem 1.25rem 6rem; }
+.eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); }
+.h1 { font-family: var(--font-serif); font-size: 30px; margin: .25rem 0 1rem; }
+.why { color: var(--text-2); margin-bottom: 1.5rem; }
+.field { margin-bottom: 1.1rem; }
+.label { display: block; font-size: 13px; margin-bottom: .35rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.footer { display: flex; justify-content: space-between; margin-top: 2rem; }
+.progressWrap { margin-bottom: 2rem; }
+.center { text-align: center; padding: 4rem 0; }
