@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>UX Brief — Tier 2 Figma preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Inter, system-ui, sans-serif; background: #15161a; color: #e9e9e6; line-height: 1.5; }
+
+  /* ---- page shell ---- */
+  .shell { max-width: 1240px; margin: 0 auto; padding: 40px 24px 100px; }
+  .kicker { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #8f8fa3; }
+  h1.title { font-family: 'Fraunces', serif; font-size: 34px; font-weight: 600; margin: 6px 0 10px; letter-spacing: -.01em; }
+  .lede { color: #b6b6c2; max-width: 760px; font-size: 15px; }
+  .note { background: #1d1f26; border: 1px solid #2c2f3a; border-radius: 12px; padding: 16px 18px; margin: 22px 0 8px; font-size: 13.5px; color: #c9c9d4; }
+  .note b { color: #fff; }
+
+  /* legend chips */
+  .legend { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 6px; }
+  .chip { font-size: 12px; padding: 6px 11px; border-radius: 20px; border: 1px solid #343845; background: #20232c; color: #c4c4d0; }
+  .chip b { color: #7fd8c4; font-weight: 600; }
+
+  /* section header for each stakeholder */
+  .figpage { margin: 56px 0 0; }
+  .figpage-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  .figpage-head .pageicon { font-family: 'DM Mono', monospace; color: #8f8fa3; font-size: 12px; border: 1px solid #2c2f3a; border-radius: 6px; padding: 3px 8px; }
+  .figpage-head h2 { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 600; }
+  .figpage-head .role { color: #8f8fa3; font-size: 13px; }
+
+  .frames { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+
+  /* device chrome */
+  .device { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 18px 50px rgba(0,0,0,.45); }
+  .desktop { width: 760px; }
+  .topbar { height: 34px; background: #eceae6; display: flex; align-items: center; gap: 6px; padding: 0 12px; border-bottom: 1px solid #00000010; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .url { margin-left: 12px; font-family: 'DM Mono', monospace; font-size: 11px; color: #9a978f; background: #fff; border-radius: 6px; padding: 3px 10px; }
+  .phone { width: 250px; border-radius: 28px; padding: 10px; background: #111; }
+  .phone .screen { background: #fff; border-radius: 20px; overflow: hidden; }
+
+  /* generic homepage building blocks (colors come from per-page CSS vars) */
+  .hp { font-size: 13px; color: var(--ink); background: #fff; }
+  .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 28px; border-bottom: 1px solid #00000010; }
+  .nav .brand { font-family: var(--display); font-weight: 700; font-size: 16px; color: var(--brand); letter-spacing: -.01em; }
+  .nav .links { display: flex; gap: 16px; color: #00000099; font-size: 12px; }
+  .nav .navcta { background: var(--brand); color: #fff; border-radius: 7px; padding: 7px 13px; font-size: 12px; font-weight: 600; }
+
+  .hero { padding: 44px 28px; }
+  .hero-split { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: center; }
+  .hero h3 { font-family: var(--display); font-weight: 700; font-size: 34px; line-height: 1.06; letter-spacing: -.02em; color: var(--ink); }
+  .hero p { margin: 12px 0 18px; color: #00000099; font-size: 14px; }
+  .btn { display: inline-block; background: var(--brand); color: #fff; padding: 11px 18px; border-radius: 9px; font-weight: 600; font-size: 13px; }
+  .btn.ghost { background: transparent; color: var(--brand); border: 1px solid var(--brand); margin-left: 8px; }
+  .badges { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+  .badge { font-size: 10.5px; font-weight: 600; color: var(--brand); background: var(--brandwash); border: 1px solid var(--brand)33; border-radius: 20px; padding: 4px 10px; }
+  .visual { border-radius: 12px; min-height: 200px; background:
+      radial-gradient(120% 120% at 80% 10%, var(--brandwash), transparent 60%),
+      linear-gradient(160deg, var(--brand), var(--brand2)); position: relative; overflow: hidden; }
+  .visual .imgtag { position: absolute; left: 12px; bottom: 12px; font-family: 'DM Mono', monospace; font-size: 10px; color: #ffffffcc; background: #00000035; padding: 4px 8px; border-radius: 6px; }
+
+  .band { padding: 30px 28px; border-top: 1px solid #00000008; }
+  .band.alt { background: var(--bg2); }
+  .band .eyebrow { font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--brand); }
+  .band h4 { font-family: var(--display); font-weight: 600; font-size: 20px; margin: 4px 0 14px; color: var(--ink); }
+  .cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .ucard { background: #fff; border: 1px solid #00000012; border-radius: 10px; padding: 14px; }
+  .ucard .ic { width: 30px; height: 30px; border-radius: 8px; background: var(--brandwash); margin-bottom: 8px; }
+  .ucard b { font-size: 12.5px; }
+  .ucard p { font-size: 11.5px; color: #00000088; margin-top: 4px; }
+  .stars { color: #E2A52B; font-size: 12px; }
+  .certrow { display: flex; gap: 10px; flex-wrap: wrap; }
+  .cert { display: flex; align-items: center; gap: 8px; border: 1px solid #00000014; border-radius: 9px; padding: 10px 14px; font-size: 12px; font-weight: 600; }
+  .cert .seal { width: 26px; height: 26px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; font-size: 9px; font-weight: 700; }
+
+  /* quiz mock */
+  .quiz { background: #fff; border: 1px solid #00000014; border-radius: 12px; padding: 16px; }
+  .quiz .q { font-family: var(--display); font-weight: 600; font-size: 15px; margin-bottom: 10px; }
+  .opt { border: 1px solid #00000018; border-radius: 9px; padding: 10px 12px; font-size: 12.5px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+  .opt.sel { border-color: var(--brand); background: var(--brandwash); }
+  .opt .r { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--brand); }
+  .opt.sel .r { background: var(--brand); }
+  .progress { height: 4px; background: #00000012; border-radius: 4px; margin-bottom: 14px; }
+  .progress span { display: block; height: 100%; width: 40%; background: var(--brand); border-radius: 4px; }
+
+  /* comparison table */
+  table.cmp { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  table.cmp th, table.cmp td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #00000010; }
+  table.cmp th { font-family: 'DM Mono', monospace; font-size: 10px; text-transform: uppercase; color: #00000077; letter-spacing: .06em; }
+  table.cmp td:first-child { font-weight: 600; }
+  .tick { color: var(--brand); font-weight: 700; }
+
+  /* faq */
+  .faq .row { border-bottom: 1px solid #00000012; padding: 11px 0; display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 500; color: var(--ink); }
+  .faq .row span { color: var(--brand); }
+
+  .foot { background: var(--ink); color: #ffffffb0; padding: 22px 28px; font-size: 11px; display: flex; justify-content: space-between; }
+
+  /* visual system strip */
+  .vsys { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .sw { text-align: center; }
+  .sw .chipc { width: 64px; height: 44px; border-radius: 8px; border: 1px solid #00000012; }
+  .sw small { font-family: 'DM Mono', monospace; font-size: 9.5px; color: #00000088; display: block; margin-top: 4px; }
+  .typesample { font-family: var(--display); font-size: 22px; color: var(--ink); }
+
+  /* phone content */
+  .m-hero { padding: 16px; }
+  .m-hero h3 { font-family: var(--display); font-weight: 700; font-size: 19px; line-height: 1.1; color: var(--ink); }
+  .m-hero p { font-size: 11px; color: #00000099; margin: 6px 0 10px; }
+  .m-visual { height: 120px; border-radius: 10px; background: linear-gradient(160deg, var(--brand), var(--brand2)); margin-top: 12px; }
+  .stickybar { position: sticky; bottom: 0; background: #fff; border-top: 1px solid #00000014; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; }
+  .stickybar .price { font-family: var(--display); font-weight: 700; font-size: 15px; color: var(--ink); }
+  .stickybar .btn { padding: 8px 14px; font-size: 12px; }
+  .m-tag { font-family: 'DM Mono', monospace; font-size: 9px; color: #8f8fa3; text-align: center; margin-top: 8px; }
+
+  /* annotation callouts */
+  .annot { margin-top: 12px; display: grid; gap: 6px; }
+  .annot .a { display: flex; gap: 8px; align-items: flex-start; font-size: 12px; color: #b6b6c2; }
+  .annot .a b { color: #7fd8c4; font-weight: 600; }
+  .frame-label { font-family: 'DM Mono', monospace; font-size: 11px; color: #8f8fa3; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <div class="kicker">UX Brief · Tier 2 preview</div>
+  <h1 class="title">What the Figma export could look like at Tier 2</h1>
+  <p class="lede">A browser stand-in for the <b>Tier 2</b> Figma output, rendered from two real concepts in your seeded
+  “Figma Plugin Demo” session. This is a decision aid — not production code, not committed to the app. It shows the
+  <i>target fidelity</i> so you can judge whether it’s worth building into the plugin.</p>
+
+  <div class="note">
+    <b>Tier 1 (shipped today):</b> one Figma page per stakeholder with a clean, structured stack — hero text band,
+    numbered section bands, a palette swatch strip, a conversion/tensions note. Real frames, real type & color, believable
+    proportions — but blocky, text-forward, and desktop-only. Great as a workshop discussion artifact.
+    <br><br>
+    <b>Tier 2 (previewed below):</b> the same concept rendered as an actual homepage comp — styled nav, art-directed hero
+    with imagery placeholders, real component-shaped sections (cert row, quiz, comparison table, review cards, FAQ), a
+    mobile frame, and design-token application. The jump from “readable brief” to “mockup you could react to like a real design.”
+  </div>
+
+  <div class="legend">
+    <span class="chip"><b>+</b> Component-shaped sections</span>
+    <span class="chip"><b>+</b> Figma variables (palette &amp; type tokens)</span>
+    <span class="chip"><b>+</b> Mobile (390px) frame</span>
+    <span class="chip"><b>+</b> Image / media placeholders</span>
+    <span class="chip"><b>+</b> Art-directed hero layouts</span>
+    <span class="chip"><b>+</b> Write-back of node id &amp; status</span>
+  </div>
+
+  <!-- ============ STAKEHOLDER 1: EBRAHIM (brand-led) ============ -->
+  <div class="figpage" style="--brand:#0A3D62; --brand2:#0e547f; --brandwash:#e8eff4; --ink:#1A1A18; --bg2:#F2E8DC; --display:'Playfair Display', serif;">
+    <div class="figpage-head">
+      <span class="pageicon">▤ Figma page</span>
+      <h2>Ebrahim Al Hashimi</h2>
+      <span class="role">· Brand Lead · Layer 1 · Brand + SEO — “Calm premium”, certifications-first</span>
+    </div>
+
+    <div class="frames">
+      <!-- desktop -->
+      <div>
+        <div class="frame-label">Desktop · 1440 frame (scaled)</div>
+        <div class="device desktop">
+          <div class="topbar"><span class="dot" style="background:#f3635c"></span><span class="dot" style="background:#f5be4f"></span><span class="dot" style="background:#3fc14f"></span><span class="url">wisewell.ae</span></div>
+          <div class="hp">
+            <div class="nav"><span class="brand">WISEWELL</span><span class="links"><span>Products</span><span>Technology</span><span>About</span></span><span class="navcta">Shop the system</span></div>
+            <div class="hero">
+              <div class="hero-split">
+                <div>
+                  <h3>Water You Can Trust</h3>
+                  <p>NSF-certified filtration for the modern UAE home.</p>
+                  <a class="btn">Shop the system</a><a class="btn ghost">How it works</a>
+                  <div class="badges"><span class="badge">✓ NSF Certified</span><span class="badge">★ 4.9 (2,300 reviews)</span><span class="badge">Free install</span></div>
+                </div>
+                <div class="visual"><span class="imgtag">image: unit in a sunlit kitchen</span></div>
+              </div>
+            </div>
+            <div class="band">
+              <div class="eyebrow">Certifications</div><h4>Independently proven</h4>
+              <div class="certrow">
+                <div class="cert"><span class="seal">NSF</span> NSF/ANSI 53</div>
+                <div class="cert"><span class="seal">53</span> Lead reduction</div>
+                <div class="cert"><span class="seal">WQA</span> WQA Gold Seal</div>
+                <div class="cert"><span class="seal">UAE</span> ESMA approved</div>
+              </div>
+            </div>
+            <div class="band alt">
+              <div class="eyebrow">How it works</div><h4>Three steps to cleaner water</h4>
+              <div class="cards3">
+                <div class="ucard"><div class="ic"></div><b>1 · Install</b><p>Pro fitting under your sink in under an hour.</p></div>
+                <div class="ucard"><div class="ic"></div><b>2 · Filter</b><p>5-stage filtration removes lead, chlorine &amp; microplastics.</p></div>
+                <div class="ucard"><div class="ic"></div><b>3 · Enjoy</b><p>Great-tasting water on tap, monitored in the app.</p></div>
+              </div>
+            </div>
+            <div class="band">
+              <div class="eyebrow">Reviews</div><h4>Trusted in 12,000+ UAE homes</h4>
+              <div class="cards3">
+                <div class="ucard"><div class="stars">★★★★★</div><p>“Tastes incredible and the install was effortless.” — Layla, Dubai</p></div>
+                <div class="ucard"><div class="stars">★★★★★</div><p>“The NSF certification sealed it for our family.” — Omar, AUH</p></div>
+                <div class="ucard"><div class="stars">★★★★★</div><p>“No more plastic bottles. Worth every dirham.” — Sara, Sharjah</p></div>
+              </div>
+            </div>
+            <div class="band alt">
+              <div class="eyebrow">Visual system · from concept tokens</div>
+              <div class="vsys">
+                <div class="sw"><div class="chipc" style="background:#0A3D62"></div><small>#0A3D62 brand</small></div>
+                <div class="sw"><div class="chipc" style="background:#F2E8DC"></div><small>#F2E8DC sand</small></div>
+                <div class="sw"><div class="chipc" style="background:#1A1A18"></div><small>#1A1A18 ink</small></div>
+                <div style="margin-left:8px"><div class="typesample">Tiempos Headline</div><small style="font-family:'DM Mono',monospace;color:#00000088">Accent: Inter</small></div>
+              </div>
+            </div>
+            <div class="foot"><span>© Wisewell</span><span>Calm premium · brand-led</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- phone -->
+      <div>
+        <div class="frame-label">Mobile · 390 frame</div>
+        <div class="device phone">
+          <div class="screen">
+            <div class="hp" style="display:flex; flex-direction:column; min-height:430px;">
+              <div class="m-hero">
+                <h3>Water You Can Trust</h3>
+                <p>NSF-certified filtration for the modern UAE home.</p>
+                <div class="badges"><span class="badge">✓ NSF</span><span class="badge">★ 4.9</span></div>
+                <div class="m-visual"></div>
+              </div>
+              <div style="flex:1"></div>
+              <div class="stickybar"><span class="price">AED 1,490</span><a class="btn">Shop the system</a></div>
+            </div>
+          </div>
+        </div>
+        <div class="m-tag">mobileDelta: “Sticky buy bar”</div>
+      </div>
+    </div>
+
+    <div class="annot">
+      <div class="a"><b>↳ Tier 2 adds:</b> the cert row, review cards and 3-step “how it works” become real component instances (not text bullets); the hero gets an image placeholder + dual CTA; tokens drive a Figma color/type variable set; a 390px frame renders the stakeholder’s stated mobileDelta.</div>
+    </div>
+  </div>
+
+  <!-- ============ STAKEHOLDER 2: MARIAM (UX-led) ============ -->
+  <div class="figpage" style="--brand:#1B9AAA; --brand2:#15808e; --brandwash:#e3f4f6; --ink:#2A2A2C; --bg2:#F7F6F3; --display:'Fraunces', serif;">
+    <div class="figpage-head">
+      <span class="pageicon">▤ Figma page</span>
+      <h2>Mariam Khalid</h2>
+      <span class="role">· UX Designer · Layer 2 · UX + Performance — “Friendly modern”, quiz-first</span>
+    </div>
+
+    <div class="frames">
+      <div>
+        <div class="frame-label">Desktop · 1440 frame (scaled)</div>
+        <div class="device desktop">
+          <div class="topbar"><span class="dot" style="background:#f3635c"></span><span class="dot" style="background:#f5be4f"></span><span class="dot" style="background:#3fc14f"></span><span class="url">wisewell.ae</span></div>
+          <div class="hp">
+            <div class="nav"><span class="brand">WISEWELL</span><span class="links"><span>Filters</span><span>Quiz</span><span>Support</span></span><span class="navcta">Find my filter</span></div>
+            <div class="hero">
+              <div class="hero-split">
+                <div>
+                  <h3>Clean Water, Zero Guesswork</h3>
+                  <p>Pick your filter in 60 seconds.</p>
+                  <a class="btn">Find my filter</a>
+                  <div class="badges"><span class="badge">★ 4.8 inline reviews</span><span class="badge">60-sec quiz</span></div>
+                </div>
+                <div class="quiz">
+                  <div class="progress"><span></span></div>
+                  <div class="q">What’s your main concern?</div>
+                  <div class="opt sel"><span>Taste &amp; odour</span><span class="r"></span></div>
+                  <div class="opt"><span>Lead &amp; contaminants</span><span class="r"></span></div>
+                  <div class="opt"><span>Limescale</span><span class="r"></span></div>
+                  <a class="btn" style="width:100%; text-align:center; margin-top:4px;">Next →</a>
+                </div>
+              </div>
+            </div>
+            <div class="band alt">
+              <div class="eyebrow">Quiz</div><h4>Answer 3 questions, get your match</h4>
+              <div class="cards3">
+                <div class="ucard"><div class="ic"></div><b>Your water</b><p>Tell us your concern &amp; household size.</p></div>
+                <div class="ucard"><div class="ic"></div><b>Your match</b><p>We recommend the right filter system.</p></div>
+                <div class="ucard"><div class="ic"></div><b>Your install</b><p>Book a fitting or self-install kit.</p></div>
+              </div>
+            </div>
+            <div class="band">
+              <div class="eyebrow">Comparison</div><h4>Compare the range</h4>
+              <table class="cmp">
+                <tr><th>Model</th><th>Stages</th><th>Lead</th><th>Limescale</th><th>Best for</th></tr>
+                <tr><td>Wisewell Core</td><td>3</td><td class="tick">✓</td><td>—</td><td>Apartments</td></tr>
+                <tr><td>Wisewell Pro</td><td>5</td><td class="tick">✓</td><td class="tick">✓</td><td>Villas</td></tr>
+                <tr><td>Wisewell Max</td><td>7</td><td class="tick">✓</td><td class="tick">✓</td><td>Hard-water areas</td></tr>
+              </table>
+            </div>
+            <div class="band alt">
+              <div class="eyebrow">FAQ</div><h4>Common questions</h4>
+              <div class="faq">
+                <div class="row">Does it fit standard UAE plumbing? <span>+</span></div>
+                <div class="row">How often do filters need changing? <span>+</span></div>
+                <div class="row">Is installation included? <span>+</span></div>
+              </div>
+            </div>
+            <div class="band">
+              <div class="eyebrow">Visual system · from concept tokens</div>
+              <div class="vsys">
+                <div class="sw"><div class="chipc" style="background:#1B9AAA"></div><small>#1B9AAA aqua</small></div>
+                <div class="sw"><div class="chipc" style="background:#F7F6F3"></div><small>#F7F6F3 cloud</small></div>
+                <div class="sw"><div class="chipc" style="background:#2A2A2C"></div><small>#2A2A2C slate</small></div>
+                <div style="margin-left:8px"><div class="typesample">GT Super</div><small style="font-family:'DM Mono',monospace;color:#00000088">Accent: Söhne</small></div>
+              </div>
+            </div>
+            <div class="foot"><span>© Wisewell</span><span>Friendly modern · UX-led</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="frame-label">Mobile · 390 frame</div>
+        <div class="device phone">
+          <div class="screen">
+            <div class="hp" style="min-height:430px;">
+              <div class="m-hero">
+                <h3>Clean Water, Zero Guesswork</h3>
+                <p>Pick your filter in 60 seconds.</p>
+                <div class="quiz" style="margin-top:10px;">
+                  <div class="progress"><span></span></div>
+                  <div class="q" style="font-size:13px;">Main concern?</div>
+                  <div class="opt sel" style="font-size:11px;"><span>Taste &amp; odour</span><span class="r"></span></div>
+                  <div class="opt" style="font-size:11px;"><span>Lead</span><span class="r"></span></div>
+                  <a class="btn" style="width:100%; text-align:center; font-size:11px;">Next →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="m-tag">mobileDelta: “Single-column quiz”</div>
+      </div>
+    </div>
+
+    <div class="annot">
+      <div class="a"><b>↳ Tier 2 adds:</b> the hero’s “interactive product selector” renders as a real quiz component; the comparison becomes a styled table component; FAQ as an accordion component; the 390px frame collapses the quiz to single-column per the stated mobileDelta.</div>
+    </div>
+  </div>
+
+  <div class="note" style="margin-top:48px;">
+    <b>How this maps to the build:</b> the contrast above — brand/cert-led vs UX/quiz-led — is generated entirely from each
+    stakeholder’s concept JSON, which the app <i>already</i> produces. Tier 2 is concentrated in the plugin’s
+    <code style="color:#7fd8c4">build-page.ts</code> (richer node construction + a component/variable library) plus a small
+    <code style="color:#7fd8c4">figma-mapping.ts</code> tweak if we want section-type hints. The <code style="color:#7fd8c4">LayoutSpec</code>
+    contract and the whole web app stay essentially unchanged — so Tier 2 is an isolated, well-bounded follow-up, not a rewrite.
+  </div>
+
+</div>
+</body>
+</html>
