@@ -1,0 +1,119 @@
+{
+  "session": {
+    "id": "sess_wisewell_home_001",
+    "projectName": "Wisewell Homepage",
+    "status": "diffed"
+  },
+  "layouts": [
+    {
+      "version": 1,
+      "respondentId": "resp_layla_growth",
+      "stakeholder": {
+        "name": "Layla Haddad",
+        "role": "Head of Growth",
+        "layer": "Layer 2 · UX + Performance"
+      },
+      "page": {
+        "hero": {
+          "headline": "Pure water, delivered to your door across the UAE",
+          "sub": "Premium-filtered, mineral-balanced water with same-day Dubai delivery. Start your subscription in under 60 seconds.",
+          "cta": "Start my subscription",
+          "visual": "Product bottle on a clean gradient with a floating delivery-time badge",
+          "layout": "split-hero, copy left / bottle render right, sticky CTA on mobile"
+        },
+        "sections": [
+          { "order": 1, "section": "Hero with primary CTA", "rationale": "Lead with the conversion action; most paid traffic lands ready to buy." },
+          { "order": 2, "section": "How subscription works (3 steps)", "rationale": "Removes friction by setting delivery expectations before checkout." },
+          { "order": 3, "section": "Social proof + reviews", "rationale": "Trust signals lift add-to-cart rate for first-time buyers." },
+          { "order": 4, "section": "Pricing tiers with annual savings toggle", "rationale": "Clear price anchoring drives plan selection and AOV." }
+        ],
+        "palette": [
+          { "name": "Hydro Blue", "hex": "#0B6FB8", "role": "primary / CTA" },
+          { "name": "Clean White", "hex": "#FFFFFF", "role": "background" },
+          { "name": "Signal Coral", "hex": "#FF5A4D", "role": "accent / urgency badge" }
+        ],
+        "typography": {
+          "primary": "Inter",
+          "accent": "Inter Tight"
+        },
+        "conversion": {
+          "aboveFoldPriority": "Subscription CTA and delivery-speed promise visible without scroll",
+          "trustSignals": "Star rating, customer count, and Dubai Municipality compliance mark near the CTA",
+          "mobileDelta": "Sticky bottom CTA bar; collapse pricing into a single tappable toggle"
+        },
+        "openTensions": [
+          "Coral urgency accent may read as discount-brand and clash with premium positioning",
+          "Pricing this high above the fold could feel aggressive for cold traffic"
+        ]
+      }
+    },
+    {
+      "version": 1,
+      "respondentId": "resp_omar_brand",
+      "stakeholder": {
+        "name": "Omar Al-Farsi",
+        "role": "Creative Director",
+        "layer": "Layer 1 · Brand + SEO"
+      },
+      "page": {
+        "hero": {
+          "headline": "The standard for water in the Emirates",
+          "sub": "Sourced, purified and mineral-balanced to a standard worthy of the region's most discerning homes.",
+          "cta": "Discover Wisewell",
+          "visual": "Full-bleed cinematic still of water in motion over warm desert light",
+          "layout": "centered editorial hero, generous whitespace, single understated CTA"
+        },
+        "sections": [
+          { "order": 1, "section": "Cinematic brand hero", "rationale": "Establish premium feel and emotional resonance before any ask." },
+          { "order": 2, "section": "Our purity standard (story)", "rationale": "Differentiates on craft and provenance rather than price." },
+          { "order": 3, "section": "Quiet conversion footer with subscription", "rationale": "Let the brand sell first; place the ask after the story lands." }
+        ],
+        "palette": [
+          { "name": "Deep Sapphire", "hex": "#11324D", "role": "primary / text" },
+          { "name": "Desert Sand", "hex": "#E8DCC8", "role": "background" },
+          { "name": "Brushed Gold", "hex": "#C7A24B", "role": "accent / luxury detail" }
+        ],
+        "typography": {
+          "primary": "Canela",
+          "accent": "Söhne"
+        },
+        "conversion": {
+          "aboveFoldPriority": "Brand statement and atmosphere; conversion is deliberately deferred",
+          "trustSignals": "Provenance story and quiet craftsmanship cues rather than badges",
+          "mobileDelta": "Preserve cinematic full-bleed imagery; CTA stays a single understated link"
+        },
+        "openTensions": [
+          "Deferring the CTA below the fold risks lower direct-response conversion",
+          "Editorial restraint may underperform on paid-acquisition landing traffic"
+        ]
+      }
+    }
+  ],
+  "synthesis": {
+    "version": 1,
+    "sessionId": "sess_wisewell_home_001",
+    "projectName": "Wisewell Homepage",
+    "items": [
+      {
+        "type": "aligned",
+        "text": "Both stakeholders agree the homepage must lead with premium positioning and emphasise UAE-local trust (compliance, provenance) over generic discounting.",
+        "respondents": ["Layla Haddad", "Omar Al-Farsi"]
+      },
+      {
+        "type": "tension",
+        "text": "Layla wants the subscription CTA and pricing above the fold to maximise conversion, while Omar wants conversion deferred below a cinematic brand story to protect the premium feel.",
+        "respondents": ["Layla Haddad", "Omar Al-Farsi"]
+      },
+      {
+        "type": "tension",
+        "text": "Palette disagreement: Layla's coral urgency accent vs Omar's brushed-gold luxury accent pull the visual identity in opposite directions.",
+        "respondents": ["Layla Haddad", "Omar Al-Farsi"]
+      },
+      {
+        "type": "priority",
+        "text": "Resolve the above-the-fold conversion-vs-brand conflict first, then lock a single accent colour, before building out secondary sections.",
+        "respondents": ["Layla Haddad", "Omar Al-Farsi"]
+      }
+    ]
+  }
+}
