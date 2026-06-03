@@ -1,0 +1,12 @@
+.wrap { max-width: 880px; margin: 0 auto; padding: 3rem 1.25rem 6rem; }
+.h1 { font-family: var(--font-serif); font-size: 30px; margin-bottom: 1.5rem; }
+.row { display: flex; gap: 1rem; flex-wrap: wrap; }
+.col { flex: 1; min-width: 240px; }
+.field { margin-bottom: 1rem; }
+.label { display: block; font-size: 13px; margin-bottom: .35rem; }
+.links { margin-top: 1rem; display: grid; gap: .5rem; }
+.linkRow { display: flex; gap: .5rem; align-items: center; }
+.linkRow input { font-family: var(--font-mono); font-size: 11px; }
+.session { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.actions { display: flex; gap: .5rem; }
+.sep { margin: 2.5rem 0; border: none; border-top: 1px solid var(--border); }
