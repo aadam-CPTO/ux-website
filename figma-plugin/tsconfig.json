@@ -3,8 +3,9 @@
     "target": "es2017",
     "lib": ["es2017"],
     "strict": true,
-    "typeRoots": ["./node_modules/@figma", "./node_modules/@types"],
     "moduleResolution": "node",
-    "esModuleInterop": true
-  }
+    "esModuleInterop": true,
+    "types": ["@figma/plugin-typings"]
+  },
+  "include": ["lib", "types.ts", "code.ts"]
 }
